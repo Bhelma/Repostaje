@@ -4,16 +4,23 @@ Descarga toda España pidiendo las 52 provincias de una en una, con pausas (pedi
 es muy lento, y muchas peticiones a la vez hacen que el servidor del Ministerio corte la conexión). Para limitar la zona, pon códigos INE en PROVINCIAS
 (46 Valencia, 12 Castellón, 03 Alicante...). Lista vacía = toda España.
 """
+import collections
 import json
 import os
+import re
 import subprocess
 import sys
 import time
+import unicodedata
 import urllib.request
 
+import xlrd
+
 PROVINCIAS = []  # vacío = toda España
-BASE = ("https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/"
+BASE = ("https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/"
         "PreciosCarburantes/EstacionesTerrestres/")
+# Fichero oficial del Geoportal (mismo Ministerio). Es la fuente principal: la API rechaza a GitHub.
+GEOPORTAL = "https://geoportalgasolineras.es/resources/files/preciosEESS_es.xls"
 SALIDA = os.path.join(os.path.dirname(__file__), "..", "data", "precios.json")
 
 
@@ -87,7 +94,88 @@ def descargar_todo():
     return partes
 
 
-def main():
+def normal(s):
+    """'Precio gasóleo A' -> 'precio gasoleo a'."""
+    t = unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode()
+    return " ".join(t.lower().split())
+
+
+def provincias_anteriores():
+    """(lat, lon) redondeados -> código de provincia, sacado del precios.json que ya existe."""
+    try:
+        with open(SALIDA, encoding="utf-8") as f:
+            viejas = json.load(f)["estaciones"]
+    except Exception:  # noqa: BLE001
+        return {}
+    return {(round(e[3], 2), round(e[4], 2)): e[9] for e in viejas if e[9]}
+
+
+def leer_geoportal(contenido):
+    hoja = xlrd.open_workbook(file_contents=contenido).sheet_by_index(0)
+    filas = [hoja.row_values(i) for i in range(hoja.nrows)]
+    cab = next((i for i, f in enumerate(filas[:30])
+                if {"latitud", "longitud"} <= {normal(c) for c in f}), None)
+    if cab is None:
+        raise ValueError(f"No encuentro la cabecera. Primeras filas: {filas[:6]}")
+    nombres = [normal(c) for c in filas[cab]]
+
+    def col(*opciones):
+        for o in opciones:
+            if o in nombres:
+                return nombres.index(o)
+        raise ValueError(f"Falta la columna {opciones[0]!r}. Columnas: {nombres}")
+
+    c = {k: col(*v) for k, v in {
+        "rotulo": ("rotulo",), "dir": ("direccion",), "loc": ("localidad",), "prov": ("provincia",),
+        "lat": ("latitud",), "lon": ("longitud",), "hor": ("horario",),
+        "a": ("precio gasoleo a",), "p": ("precio gasoleo premium",), "g": ("precio gasolina 95 e5",),
+    }.items()}
+    fecha = ""
+    for f in filas[:cab]:
+        m = re.search(r"\d{2}/\d{2}/\d{4}[ T]+\d{1,2}:\d{2}", " ".join(map(str, f)))
+        if m:
+            fecha = m.group(0)
+            break
+
+    brutas = []
+    for f in filas[cab + 1:]:
+        lat, lon = num(str(f[c["lat"]])), num(str(f[c["lon"]]))
+        if lat is None or lon is None:
+            continue
+        txt = lambda k: str(f[c[k]]).strip()  # noqa: B023,E731
+        brutas.append((normal(txt("prov")), [
+            txt("rotulo"), txt("dir"), txt("loc"), round(lat, 5), round(lon, 5),
+            num(str(f[c["a"]])), num(str(f[c["p"]])), num(str(f[c["g"]])), txt("hor")]))
+
+    # El fichero trae el nombre de la provincia, no el código que usa la app: se deduce por cercanía
+    viejas, votos = provincias_anteriores(), {}
+    for nombre, e in brutas:
+        cod = viejas.get((round(e[3], 2), round(e[4], 2)))
+        if cod:
+            votos.setdefault(nombre, collections.Counter())[cod] += 1
+    codigos = {n: v.most_common(1)[0][0] for n, v in votos.items()}
+    estaciones = [e + [codigos.get(n, "")] for n, e in brutas
+                  if not PROVINCIAS or codigos.get(n) in PROVINCIAS]
+    return estaciones, fecha
+
+
+def desde_geoportal():
+    req = urllib.request.Request(GEOPORTAL, headers={"User-Agent": CABECERAS["User-Agent"]})
+    for intento in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                estaciones, fecha = leer_geoportal(r.read())
+            # España tiene más de 11.000: con menos de 9.000 el fichero ha llegado mal
+            if not PROVINCIAS and len(estaciones) < 9000:
+                raise ValueError(f"Solo {len(estaciones)} estaciones")
+            return estaciones, fecha
+        except Exception as e:  # noqa: BLE001
+            print(f"Geoportal, intento {intento + 1}: {e}", file=sys.stderr)
+            time.sleep(20 * (intento + 1))
+    return None
+
+
+def desde_api():
     estaciones, fecha = [], ""
     for datos in descargar_todo():
         fecha = datos.get("Fecha", fecha)
@@ -106,6 +194,11 @@ def main():
                 (e.get("Horario") or "").strip(),
                 (e.get("IDProvincia") or "").strip(),
             ])
+    return estaciones, fecha
+
+
+def main():
+    estaciones, fecha = desde_geoportal() or desde_api()
     if not estaciones:
         raise SystemExit("La respuesta no trae estaciones; no se sobrescribe el fichero")
     os.makedirs(os.path.dirname(SALIDA), exist_ok=True)

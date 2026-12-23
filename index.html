@@ -1523,7 +1523,7 @@
   // ---- Precios al momento: el móvil pide al Ministerio las provincias de alrededor ----
   // El fichero de GitHub se renueva cada 6 horas; esto trae los precios de ahora mismo de tu zona.
   // En la app Android va por el HTTP nativo (sin las restricciones del navegador); en el navegador se intenta con fetch.
-  const MINISTERIO = 'https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/FiltroProvincia/';
+  const MINISTERIO = 'https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/FiltroProvincia/';
   const frescas = {};          // provincia -> { t, fecha, estaciones }
   let datosBase = null, refrescando = false;
   async function pedirProvincia(prov) {

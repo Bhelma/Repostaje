@@ -359,8 +359,10 @@ def main():
         ajustar_por_via(todos_r)
     todos_r = quitar_repetidos(todos_r)
     # Si la descarga ha salido rara (muchos menos que la vez anterior), no se pisa el fichero bueno
+    previos = []
     try:
-        antes = len(json.load(open(SALIDA, encoding="utf-8"))["radares"])
+        previos = json.load(open(SALIDA, encoding="utf-8"))["radares"]
+        antes = len(previos)
         if len(todos_r) < antes * 0.7:
             print(f"Solo {len(todos_r)} radares frente a {antes} la vez anterior: no se actualiza.")
             return 1
@@ -373,6 +375,12 @@ def main():
     con_v = sum(1 for x in lista if x[3])
     out = {"fecha": time.strftime("%d/%m/%Y"), "fuentes": fuentes,
            "campos": ["tipo", "lat", "lon", "vmax", "rumbo", "carretera", "lat2", "lon2"], "radares": lista}
+    # Nuevo = no había ninguno del mismo tipo a menos de 100 m (así un retoque de posición no cuenta)
+    nuevos = sum(1 for x in lista
+                 if not any(p[0] == x[0] and abs(p[1] - x[1]) < 0.002 and abs(p[2] - x[2]) < 0.002
+                            and dist_m(p[1], p[2], x[1], x[2]) < 100 for p in previos)) if previos else 0
+    out["nuevos"] = nuevos
+    print(f"Radares nuevos: {nuevos}")
     os.makedirs(os.path.dirname(SALIDA), exist_ok=True)
     with open(SALIDA, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
