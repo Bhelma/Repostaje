@@ -746,6 +746,7 @@
       <div id="radControles" hidden>
         <button type="button" class="near-btn rad-boton" id="radBoton">Activar avisador</button>
         <div class="aj-list">
+          <label class="chk"><input type="checkbox" id="radAuto"> Activar solo al conectar con el Bluetooth del coche</label>
           <label class="chk"><input type="checkbox" id="radVoz"> Aviso por voz («Radar fijo a 500 metros, máximo 100»)</label>
           <label class="chk"><input type="checkbox" id="radPit"> Pitidos al acercarme (más seguidos cuanto más cerca, y urgentes si voy rápido)</label>
         </div>
@@ -983,7 +984,7 @@
       <li>En los <b>tramos</b> te dice tu velocidad media al terminar, y te avisa si la llevas por encima del máximo.</li>
       <li>El <b>límite</b> sale de OpenStreetMap: en algunos radares no se conoce y solo dirá la distancia.</li>
       <li>Los <b>radares móviles</b> no los puede saber ninguna lista. Los avisadores como este son legales; los detectores e inhibidores, no.</li>
-      <li><b>Siempre empieza apagado.</b> Actívalo con el botón (en Viajes → Radares o en Inicio) cuando lo necesites; se apaga solo al acabar el viaje (al desconectar el Bluetooth del coche) o con «Desactivar radares» en la notificación.</li>
+      <li><b>Se activa solo al conectar con el Bluetooth del coche</b> (se puede desmarcar en Radares). También tienes botón y widget; se apaga solo al acabar el viaje (al desconectar el Bluetooth del coche) o con «Desactivar radares» en la notificación.</li>
       <li>Solo avisa de los radares de tu sentido: en autovías el sentido sale de la calzada en la que está cada radar, y si al acercarte el radar queda en la calzada de enfrente, se calla.</li>
     </ul>
   </details>
@@ -3351,7 +3352,7 @@
     }
     MG.llamar('estadoRadares').then(st => {
       radNat = st;
-      $('radVoz').checked = st.voz !== false; $('radPit').checked = st.pitidos !== false;
+      $('radAuto').checked = st.auto !== false; $('radVoz').checked = st.voz !== false; $('radPit').checked = st.pitidos !== false;
       const on = !!st.activo;
       tag.textContent = on ? 'Activo' : 'Apagado'; tag.classList.toggle('on', on);
       const bt = $('radBoton'); bt.textContent = on ? 'Desactivar avisador' : 'Activar avisador'; bt.classList.toggle('on', on);
@@ -3366,6 +3367,7 @@
   if (MG) {
     const ign = () => {};
     const conf = o => MG.llamar('configurarRadares', o).then(() => pintarRadares()).catch(ign);
+    $('radAuto').addEventListener('change', () => conf({ auto: $('radAuto').checked }));
     $('radVoz').addEventListener('change', () => conf({ voz: $('radVoz').checked }));
     $('radPit').addEventListener('change', () => conf({ pitidos: $('radPit').checked }));
     $('radProbar').addEventListener('click', () => { MG.llamar('probarRadar').catch(ign); $('radEstado').textContent = 'Escucha: debería sonar «Radar fijo a 500 metros. Máximo 100».'; });
