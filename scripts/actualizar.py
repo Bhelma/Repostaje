@@ -14,7 +14,12 @@ import time
 import unicodedata
 import urllib.request
 
-import xlrd
+
+try:
+    import xlrd
+except ImportError:  # el workflow no lo trae instalado: se instala aquí
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "xlrd==2.0.1"])
+    import xlrd
 
 PROVINCIAS = []  # vacío = toda España
 BASE = ("https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/"
