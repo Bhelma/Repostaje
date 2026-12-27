@@ -14,3 +14,7 @@ App para el móvil que calcula los litros que echas y muestra los precios de las
 
 - Provincias: edita `PROVINCIAS` en `scripts/actualizar.py` (46 Valencia, 12 Castellón, 03 Alicante…).
 - Frecuencia: cambia el `cron` en `.github/workflows/actualizar-precios.yml`.
+
+## Multimedia
+
+La pestaña **Multimedia** incluye emisiones en directo de LOS40, Cadena SER, Cadena 100 y Rock FM, además del acceso a YouTube Music. La reproducción de radio con la pantalla apagada depende del navegador y del dispositivo. YouTube Music se abre en su servicio oficial y mantiene las limitaciones de la cuenta gratuita, incluidos anuncios y las restricciones de reproducción en segundo plano.

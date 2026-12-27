@@ -522,6 +522,15 @@
     background: none; border: 0; color: var(--muted); padding: 6px 0 4px; border-radius: 12px; cursor: pointer; }
   .tabs button svg { width: 26px; height: 26px; }
   .tabs button.on { color: var(--red); background: var(--red-soft); }
+  .radio-list { list-style: none; margin: 10px 0 0; padding: 0; }
+  .radio-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 2px; }
+  .radio-list li + li { border-top: 1px solid var(--line); }
+  .radio-list strong { display: block; font-size: 1.08rem; }
+  .radio-list small { display: block; color: var(--muted); font-size: .9rem; }
+  .radio-list small a { color: var(--red); }
+  .radio-list button { flex: none; font: inherit; font-weight: 700; color: var(--red); background: none; border: 1px solid var(--red); border-radius: 10px; padding: 7px 12px; cursor: pointer; }
+  .media-audio { width: 100%; margin-top: 12px; }
+  .media-link { display: block; text-align: center; text-decoration: none; }
   .car-warn { color: var(--warn); font-weight: 600; margin: 8px 0 0; font-size: .95rem; }
   .car-orden.ok { color: var(--ink); }
   .car-orden.err { color: var(--warn); font-weight: 600; }
@@ -768,6 +777,26 @@
   </div>
   </div>
 
+  <div id="vMedia" hidden>
+    <section class="near">
+      <div class="near-head"><h2>Cadenas de radio</h2></div>
+      <p class="near-meta">Emisoras en directo. La reproducción con la pantalla apagada depende de tu navegador y dispositivo.</p>
+      <ul class="radio-list" id="radioList">
+        <li><div><strong>LOS40</strong><small>Éxitos actuales · <a href="https://los40.com/" target="_blank" rel="noopener noreferrer">web oficial</a></small></div><button type="button" data-radio="los40">Escuchar</button></li>
+        <li><div><strong>Cadena SER</strong><small>Noticias y actualidad · <a href="https://cadenaser.com/" target="_blank" rel="noopener noreferrer">web oficial</a></small></div><button type="button" data-radio="ser">Escuchar</button></li>
+        <li><div><strong>Cadena 100</strong><small>Música · <a href="https://www.cadena100.es/" target="_blank" rel="noopener noreferrer">web oficial</a></small></div><button type="button" data-radio="cadena100">Escuchar</button></li>
+        <li><div><strong>Rock FM</strong><small>Rock · <a href="https://rockfm.fm/" target="_blank" rel="noopener noreferrer">web oficial</a></small></div><button type="button" data-radio="rockfm">Escuchar</button></li>
+      </ul>
+      <audio class="media-audio" id="radioAudio" controls playsinline preload="none" aria-label="Reproductor de radio"></audio>
+      <p class="near-meta" id="radioEstado" role="status" aria-live="polite">Elige una emisora para empezar.</p>
+    </section>
+    <section class="near">
+      <div class="near-head"><h2>YouTube Music</h2></div>
+      <p class="near-meta">Abre YouTube Music con tu cuenta. En el plan gratuito puede haber anuncios y la reproducción en segundo plano no está garantizada; esas funciones dependen de las condiciones de YouTube Music.</p>
+      <a class="near-btn media-link" href="https://music.youtube.com/" target="_blank" rel="noopener noreferrer">Abrir YouTube Music</a>
+    </section>
+  </div>
+
   <div id="vCar" hidden>
     <div class="subtabs" id="carTabs" role="tablist" aria-label="Mi Giulia">
       <button type="button" class="on" data-s="estado" role="tab" aria-selected="true">Mi coche</button>
@@ -862,6 +891,7 @@
   <button type="button" data-v="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Inicio</button>
   <button type="button" data-v="rep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M3 21h12"/><path d="M7 7h4"/><path d="M14 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg>Repostar</button>
   <button type="button" data-v="viajes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Viajes</button>
+  <button type="button" data-v="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4"/><path d="M8 6v12"/><path d="M12 3v18"/><path d="M16 7v10"/><path d="M20 10v4"/></svg>Multimedia</button>
   <button type="button" data-v="car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16v-3.5l2.5-5A2 2 0 0 1 6.3 6.5h9.2a2 2 0 0 1 1.6.8l3.2 4.2 1.7.7V16"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/><path d="M9 16.5h6"/></svg>Coche</button>
   <button type="button" data-v="man"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Más</button>
 </nav>
@@ -2943,13 +2973,53 @@
     }, { passive: true });
   })();
 
+  // ---- Multimedia: radios en directo ----
+  const emisoras = {
+    los40: { nombre: 'LOS40', url: 'https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40.mp3' },
+    ser: { nombre: 'Cadena SER', url: 'https://playerservices.streamtheworld.com/api/livestream-redirect/CADENASER.mp3' },
+    cadena100: { nombre: 'Cadena 100', url: 'https://playerservices.streamtheworld.com/api/livestream-redirect/CADENACIEN.mp3' },
+    rockfm: { nombre: 'Rock FM', url: 'https://playerservices.streamtheworld.com/api/livestream-redirect/ROCK_FM.mp3' }
+  };
+  const radioAudio = $('radioAudio'), radioEstado = $('radioEstado');
+  let emisoraActual = null;
+  $('radioList').addEventListener('click', async e => {
+    const boton = e.target.closest('button[data-radio]');
+    if (!boton) return;
+    const emisora = emisoras[boton.dataset.radio];
+    if (!emisora) return;
+    emisoraActual = emisora;
+    radioEstado.textContent = 'Conectando con ' + emisora.nombre + '…';
+    radioAudio.src = emisora.url;
+    radioAudio.load();
+    try {
+      await radioAudio.play();
+    } catch (error) {
+      radioEstado.textContent = 'No se pudo iniciar ' + emisora.nombre + '. Comprueba la conexión o usa los controles del reproductor.';
+    }
+    if ('mediaSession' in navigator && 'MediaMetadata' in window) {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: emisora.nombre, artist: 'Radio en directo', album: 'Mi Giulia' });
+    }
+  });
+  radioAudio.addEventListener('playing', () => {
+    radioEstado.textContent = emisoraActual ? 'En directo: ' + emisoraActual.nombre : 'Reproduciendo radio.';
+    if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
+  });
+  radioAudio.addEventListener('pause', () => {
+    if (emisoraActual) radioEstado.textContent = 'En pausa: ' + emisoraActual.nombre;
+    if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
+  });
+  radioAudio.addEventListener('error', () => {
+    radioEstado.textContent = 'No se pudo conectar con esta emisora. Prueba su web oficial o inténtalo más tarde.';
+    if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'none';
+  });
+
   // ---- Pestañas: Repostaje / Mi Giulia ----
   function vista(v, sinScroll) {
-    v = ['inicio', 'rep', 'viajes', 'car', 'man'].includes(v) ? v : 'inicio';
+    v = ['inicio', 'rep', 'viajes', 'media', 'car', 'man'].includes(v) ? v : 'inicio';
     store.set('vista', v);
     const cont = v === 'viajes' ? 'rep' : v;
-    $('vInicio').hidden = cont !== 'inicio'; $('vRep').hidden = cont !== 'rep'; $('vCar').hidden = cont !== 'car'; $('vMan').hidden = cont !== 'man';
-    $('titulo').textContent = { inicio: 'Mi Giulia', rep: 'Repostar', viajes: 'Viajes', car: 'Coche', man: 'Más' }[v];
+    $('vInicio').hidden = cont !== 'inicio'; $('vRep').hidden = cont !== 'rep'; $('vMedia').hidden = cont !== 'media'; $('vCar').hidden = cont !== 'car'; $('vMan').hidden = cont !== 'man';
+    $('titulo').textContent = { inicio: 'Mi Giulia', rep: 'Repostar', viajes: 'Viajes', media: 'Multimedia', car: 'Coche', man: 'Más' }[v];
     $('capBtn').hidden = v !== 'rep';
     $('repTabs').hidden = v !== 'viajes';
     document.querySelectorAll('#tabs button').forEach(b => {
@@ -2966,7 +3036,7 @@
     if (v === 'inicio') { try { pintarInicio(); } catch (e) {} }
   }
   $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) vista(b.dataset.v); });
-  const hashVista = { inicio: 'inicio', giulia: 'car', coche: 'car', repostaje: 'rep', repostar: 'rep', viajes: 'viajes', manuales: 'man', mas: 'man' }[location.hash.slice(1)];
+  const hashVista = { inicio: 'inicio', giulia: 'car', coche: 'car', repostaje: 'rep', repostar: 'rep', viajes: 'viajes', multimedia: 'media', manuales: 'man', mas: 'man' }[location.hash.slice(1)];
   vista(hashVista || (aj.app.pestana === 'ultima' ? store.get('vista') : aj.app.pestana) || 'inicio', true);
 
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
