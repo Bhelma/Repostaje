@@ -529,6 +529,7 @@
   .radio-list small { display: block; color: var(--muted); font-size: .9rem; }
   .radio-list small a { color: var(--red); }
   .radio-list button { flex: none; font: inherit; font-weight: 700; color: var(--red); background: none; border: 1px solid var(--red); border-radius: 10px; padding: 7px 12px; cursor: pointer; }
+  .radio-list .radio-link { flex: none; color: var(--red); font-weight: 700; text-decoration: none; border: 1px solid var(--red); border-radius: 10px; padding: 7px 12px; }
   .media-audio { width: 100%; margin-top: 12px; }
   .media-link { display: block; text-align: center; text-decoration: none; }
   .car-warn { color: var(--warn); font-weight: 600; margin: 8px 0 0; font-size: .95rem; }
@@ -789,6 +790,20 @@
       </ul>
       <audio class="media-audio" id="radioAudio" controls playsinline preload="none" aria-label="Reproductor de radio"></audio>
       <p class="near-meta" id="radioEstado" role="status" aria-live="polite">Elige una emisora para empezar.</p>
+    </section>
+    <section class="near">
+      <div class="near-head"><h2>Emisoras de Valencia</h2></div>
+      <p class="near-meta">Abre la emisión en directo en la web oficial de cada emisora.</p>
+      <ul class="radio-list">
+        <li><div><strong>À Punt Ràdio</strong><small>Radio pública valenciana</small></div><a class="radio-link" href="https://www.apuntmedia.es/directe/" target="_blank" rel="noopener noreferrer">Escuchar</a></li>
+        <li><div><strong>Radio Valencia · Cadena SER</strong><small>Información local</small></div><a class="radio-link" href="https://cadenaser.com/comunidad-valenciana/radio-valencia/" target="_blank" rel="noopener noreferrer">Escuchar</a></li>
+        <li><div><strong>Europa FM</strong><small>Música</small></div><a class="radio-link" href="https://www.europafm.com/" target="_blank" rel="noopener noreferrer">Escuchar</a></li>
+        <li><div><strong>Onda Cero Valencia</strong><small>Emisión local</small></div><a class="radio-link" href="https://www.ondacero.es/emisoras/comunidad-valenciana/valencia/" target="_blank" rel="noopener noreferrer">Escuchar</a></li>
+        <li><div><strong>Onda Melodía</strong><small>Música y clásicos</small></div><a class="radio-link" href="https://www.ondacero.es/ondacero/ondamelodia/" target="_blank" rel="noopener noreferrer">Escuchar</a></li>
+        <li><div><strong>COPE Valencia</strong><small>Emisión local</small></div><a class="radio-link" href="https://www.cope.es/emisoras/comunidad-valenciana/valencia-provincia/valencia" target="_blank" rel="noopener noreferrer">Escuchar</a></li>
+        <li><div><strong>99.9 Plaza Radio</strong><small>Radio local de Valencia</small></div><a class="radio-link" href="https://999plazaradio.es/" target="_blank" rel="noopener noreferrer">Escuchar</a></li>
+        <li><div><strong>Ràdio Klara</strong><small>Radio libre de Valencia</small></div><a class="radio-link" href="https://www.radioklara.org/" target="_blank" rel="noopener noreferrer">Escuchar</a></li>
+      </ul>
     </section>
     <section class="near">
       <div class="near-head"><h2>YouTube Music</h2></div>
