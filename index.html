@@ -527,9 +527,10 @@
   .radio-list li + li { border-top: 1px solid var(--line); }
   .radio-list strong { display: block; font-size: 1.08rem; }
   .radio-list small { display: block; color: var(--muted); font-size: .9rem; }
-  .radio-list small a { color: var(--red); }
-  .radio-list button { flex: none; font: inherit; font-weight: 700; color: var(--red); background: none; border: 1px solid var(--red); border-radius: 10px; padding: 7px 12px; cursor: pointer; }
-  .radio-list .radio-link { flex: none; color: var(--red); font-weight: 700; text-decoration: none; border: 1px solid var(--red); border-radius: 10px; padding: 7px 12px; }
+  .radio-list small a { color: var(--red); text-decoration: none; }
+  .radio-list .radio-control { flex: none; display: grid; place-items: center; width: 42px; height: 42px; color: var(--red); background: none; border: 1px solid var(--red); border-radius: 50%; cursor: pointer; }
+  .radio-list .radio-control svg { width: 19px; height: 19px; fill: currentColor; }
+  .radio-list .radio-control[aria-pressed="true"] { color: #fff; background: var(--red); }
   .media-audio { width: 100%; margin-top: 12px; }
   .media-link { display: block; text-align: center; text-decoration: none; }
   .car-warn { color: var(--warn); font-weight: 600; margin: 8px 0 0; font-size: .95rem; }
@@ -780,35 +781,18 @@
 
   <div id="vMedia" hidden>
     <section class="near">
-      <div class="near-head"><h2>Cadenas de radio</h2></div>
-      <p class="near-meta">Emisoras en directo. La reproducción con la pantalla apagada depende de tu navegador y dispositivo.</p>
+      <div class="near-head"><h2>Cadenas de radio y emisoras de Valencia</h2></div>
+      <p class="near-meta">Toca el icono para reproducir o pausar. La reproducción con la pantalla apagada depende de tu navegador y dispositivo.</p>
       <ul class="radio-list" id="radioList">
-        <li><div><strong>LOS40</strong><small>Éxitos actuales · <a href="https://los40.com/" target="_blank" rel="noopener noreferrer">web oficial</a></small></div><button type="button" data-radio="los40">Escuchar</button></li>
-        <li><div><strong>Cadena SER</strong><small>Noticias y actualidad · <a href="https://cadenaser.com/" target="_blank" rel="noopener noreferrer">web oficial</a></small></div><button type="button" data-radio="ser">Escuchar</button></li>
-        <li><div><strong>Cadena 100</strong><small>Música · <a href="https://www.cadena100.es/" target="_blank" rel="noopener noreferrer">web oficial</a></small></div><button type="button" data-radio="cadena100">Escuchar</button></li>
-        <li><div><strong>Rock FM</strong><small>Rock · <a href="https://rockfm.fm/" target="_blank" rel="noopener noreferrer">web oficial</a></small></div><button type="button" data-radio="rockfm">Escuchar</button></li>
       </ul>
       <audio class="media-audio" id="radioAudio" controls playsinline preload="none" aria-label="Reproductor de radio"></audio>
       <p class="near-meta" id="radioEstado" role="status" aria-live="polite">Elige una emisora para empezar.</p>
     </section>
     <section class="near">
-      <div class="near-head"><h2>Emisoras de Valencia</h2></div>
-      <p class="near-meta">Abre la emisión en directo en la web oficial de cada emisora.</p>
-      <ul class="radio-list">
-        <li><div><strong>À Punt Ràdio</strong><small>Radio pública valenciana</small></div><a class="radio-link" href="https://www.apuntmedia.es/directe/" target="_blank" rel="noopener noreferrer">Escuchar</a></li>
-        <li><div><strong>Radio Valencia · Cadena SER</strong><small>Información local</small></div><a class="radio-link" href="https://cadenaser.com/comunidad-valenciana/radio-valencia/" target="_blank" rel="noopener noreferrer">Escuchar</a></li>
-        <li><div><strong>Europa FM</strong><small>Música</small></div><a class="radio-link" href="https://www.europafm.com/" target="_blank" rel="noopener noreferrer">Escuchar</a></li>
-        <li><div><strong>Onda Cero Valencia</strong><small>Emisión local</small></div><a class="radio-link" href="https://www.ondacero.es/emisoras/comunidad-valenciana/valencia/" target="_blank" rel="noopener noreferrer">Escuchar</a></li>
-        <li><div><strong>Onda Melodía</strong><small>Música y clásicos</small></div><a class="radio-link" href="https://www.ondacero.es/ondacero/ondamelodia/" target="_blank" rel="noopener noreferrer">Escuchar</a></li>
-        <li><div><strong>COPE Valencia</strong><small>Emisión local</small></div><a class="radio-link" href="https://www.cope.es/emisoras/comunidad-valenciana/valencia-provincia/valencia" target="_blank" rel="noopener noreferrer">Escuchar</a></li>
-        <li><div><strong>99.9 Plaza Radio</strong><small>Radio local de Valencia</small></div><a class="radio-link" href="https://999plazaradio.es/" target="_blank" rel="noopener noreferrer">Escuchar</a></li>
-        <li><div><strong>Ràdio Klara</strong><small>Radio libre de Valencia</small></div><a class="radio-link" href="https://www.radioklara.org/" target="_blank" rel="noopener noreferrer">Escuchar</a></li>
-      </ul>
-    </section>
-    <section class="near">
       <div class="near-head"><h2>YouTube Music</h2></div>
-      <p class="near-meta">Abre YouTube Music con tu cuenta. En el plan gratuito puede haber anuncios y la reproducción en segundo plano no está garantizada; esas funciones dependen de las condiciones de YouTube Music.</p>
-      <a class="near-btn media-link" href="https://music.youtube.com/" target="_blank" rel="noopener noreferrer">Abrir YouTube Music</a>
+      <p class="near-meta">Abre la biblioteca de tu cuenta en el servicio oficial; desde allí puedes reproducir tus listas. La cuenta gratuita puede incluir anuncios y limitar la reproducción en segundo plano.</p>
+      <a class="near-btn media-link" href="https://music.youtube.com/library/playlists">Mis listas en YouTube Music</a>
+      <p class="near-meta">La app no puede incrustar las listas privadas ni reproducirlas por su cuenta. Si tienes instalada YouTube Music, el dispositivo puede abrir allí el enlace; si no, se abrirá la web oficial.</p>
     </section>
   </div>
 
@@ -2989,42 +2973,137 @@
   })();
 
   // ---- Multimedia: radios en directo ----
-  const emisoras = {
-    los40: { nombre: 'LOS40', url: 'https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40.mp3' },
-    ser: { nombre: 'Cadena SER', url: 'https://playerservices.streamtheworld.com/api/livestream-redirect/CADENASER.mp3' },
-    cadena100: { nombre: 'Cadena 100', url: 'https://playerservices.streamtheworld.com/api/livestream-redirect/CADENACIEN.mp3' },
-    rockfm: { nombre: 'Rock FM', url: 'https://playerservices.streamtheworld.com/api/livestream-redirect/ROCK_FM.mp3' }
-  };
+  const emisoras = [
+    { id: 'los40', nombre: 'LOS40', detalle: 'Éxitos actuales', formato: 'mp3', url: 'https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40.mp3', web: 'https://los40.com/' },
+    { id: 'ser', nombre: 'SER Valencia', detalle: 'Información local', formato: 'mp3', url: 'https://playerservices.streamtheworld.com/api/livestream-redirect/SER_VALENCIA.mp3', web: 'https://cadenaser.com/radio-valencia/' },
+    { id: 'cadena100', nombre: 'Cadena 100', detalle: 'Música', formato: 'hls', url: 'https://cadena100-cope.flumotion.com/playlist.m3u8', web: 'https://www.cadena100.es/' },
+    { id: 'rockfm', nombre: 'Rock FM', detalle: 'Rock', formato: 'hls', url: 'https://rockfm-cope.flumotion.com/playlist.m3u8', web: 'https://www.rockfm.fm/' },
+    { id: 'apunt', nombre: 'À Punt Ràdio', detalle: 'Radio pública valenciana', formato: 'hls', url: 'https://fastly.live.brightcove.com/1854461588069069227/eu-central-1/6057955885001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiZWFxNWh4LmVncmVzcy53YzQ3bTEiLCJhY2NvdW50X2lkIjoiNjA1Nzk1NTg4NTAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2MDU3OTU1ODg1MDAxIl0sImp0aSI6IjE4NTQ0NjE1ODgwNjkwNjkyMjcifQ.RKqA-z0MRntFVph2G3tE9YzBp7vfdMXcynOKpyqvZTg/playlist-hls-dvr.m3u8', web: 'https://www.apuntmedia.es/directe/directe-radio_136_1392525.html' },
+    { id: 'europafm', nombre: 'Europa FM', detalle: 'Música', formato: 'aac', url: 'https://radio-atres-live.ondacero.es/api/livestream-redirect/EFMAAC.aac', web: 'https://www.europafm.com/directo/' },
+    { id: 'ondacero', nombre: 'Onda Cero Valencia', detalle: 'Emisión local', formato: 'hls', url: 'https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_VALENCIAAAC.m3u8', web: 'https://www.ondacero.es/emisoras/comunidad-valenciana/valencia/directo/' },
+    { id: 'melodia', nombre: 'Melodía FM', detalle: 'Música y clásicos', formato: 'aac', url: 'https://radio-atres-live.ondacero.es/api/livestream-redirect/MELODIA_FMAAC.aac', web: 'https://www.melodia-fm.com/directo/' },
+    { id: 'cope', nombre: 'COPE Valencia', detalle: 'Emisión local', formato: 'mp3', url: 'https://wecast-bl01.flumotion.com/copesedes/valencia.mp3', web: 'https://www.cope.es/directos/valencia' },
+    { id: 'plaza', nombre: '99.9 Plaza Radio Valencia', detalle: 'Radio local', formato: 'mp3', url: 'https://stream1.solstreaming.com:8112/stream', web: 'https://999plazaradio.valenciaplaza.com/' },
+    { id: 'klara', nombre: 'Ràdio Klara', detalle: 'Radio libre de Valencia', formato: 'mp3', url: 'https://cervera.eldialdigital.com:21111/stream', web: 'https://www.radioklara.org/' },
+    { id: 'marcavalencia', nombre: 'Radio Marca Valencia', detalle: 'Deportes', formato: 'mp3', url: 'https://playerservices.streamtheworld.com/api/livestream-redirect/RADIOMARCA_VALENCIA.mp3', web: 'https://www.marca.com/radio.html' },
+    { id: 'rnevalencia', nombre: 'Radio Nacional · C. Valenciana', detalle: 'Radio pública', formato: 'mp3', url: 'https://dispatcher.rndfnk.com/crtve/rne1/val/mp3/high', web: 'https://www.rtve.es/play/audios/programa/rne_val-live/3893537/' },
+    { id: 'radio5valencia', nombre: 'Radio 5 · C. Valenciana', detalle: 'Noticias', formato: 'mp3', url: 'https://dispatcher.rndfnk.com/crtve/rne5/vlc/mp3/high', web: 'https://www.rtve.es/play/audios/programa/rne5_val-live/3894731/' }
+  ];
+  const emisorasPorId = new Map(emisoras.map(emisora => [emisora.id, emisora]));
+  const radioList = $('radioList');
+  const ICONO_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>';
+  const ICONO_PAUSA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>';
+  emisoras.forEach(emisora => {
+    const fila = document.createElement('li'), info = document.createElement('div');
+    const nombre = document.createElement('strong'), detalle = document.createElement('small');
+    const web = document.createElement('a'), boton = document.createElement('button');
+    nombre.textContent = emisora.nombre;
+    web.href = emisora.web; web.target = '_blank'; web.rel = 'noopener noreferrer'; web.textContent = 'Web oficial';
+    detalle.append(emisora.detalle + ' · ', web);
+    info.append(nombre, detalle);
+    boton.type = 'button'; boton.className = 'radio-control'; boton.dataset.radio = emisora.id;
+    boton.setAttribute('aria-label', 'Reproducir ' + emisora.nombre); boton.setAttribute('aria-pressed', 'false'); boton.innerHTML = ICONO_PLAY;
+    fila.append(info, boton); radioList.appendChild(fila);
+  });
   const radioAudio = $('radioAudio'), radioEstado = $('radioEstado');
-  let emisoraActual = null;
-  $('radioList').addEventListener('click', async e => {
-    const boton = e.target.closest('button[data-radio]');
-    if (!boton) return;
-    const emisora = emisoras[boton.dataset.radio];
-    if (!emisora) return;
+  let emisoraActual = null, reproductorHls = null, solicitudRadio = 0, cargaHls = null;
+  function actualizarControlesRadio() {
+    radioList.querySelectorAll('button[data-radio]').forEach(boton => {
+      const activa = emisoraActual && boton.dataset.radio === emisoraActual.id && !radioAudio.paused;
+      boton.innerHTML = activa ? ICONO_PAUSA : ICONO_PLAY;
+      boton.setAttribute('aria-pressed', activa ? 'true' : 'false');
+      boton.setAttribute('aria-label', (activa ? 'Pausar ' : 'Reproducir ') + emisorasPorId.get(boton.dataset.radio).nombre);
+    });
+  }
+  function cargarHls() {
+    if (window.Hls) return Promise.resolve(window.Hls);
+    if (!cargaHls) cargaHls = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.min.js';
+      script.integrity = 'sha384-OYXwUsBNRex9vwWB4Qxhv5BJQXmysScivKT6Q/AC3xiCOcczxtUcVMrTZ4DbM7M2';
+      script.crossOrigin = 'anonymous';
+      script.async = true;
+      script.onload = () => {
+        if (window.Hls) resolve(window.Hls);
+        else { cargaHls = null; reject(new Error('HLS.js no está disponible')); }
+      };
+      script.onerror = () => { cargaHls = null; script.remove(); reject(new Error('No se pudo cargar el reproductor HLS')); };
+      document.head.appendChild(script);
+    });
+    return cargaHls;
+  }
+  function limpiarRadio() {
+    if (reproductorHls) { reproductorHls.destroy(); reproductorHls = null; }
+    radioAudio.pause();
+    radioAudio.removeAttribute('src');
+    radioAudio.load();
+  }
+  function falloRadio(emisora, mensaje) {
+    radioEstado.textContent = mensaje || 'No se pudo reproducir ' + emisora.nombre + '. Comprueba la conexión o abre su web oficial.';
+    if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'none';
+    actualizarControlesRadio();
+  }
+  async function iniciarRadio(emisora) {
+    if (emisoraActual && emisoraActual.id === emisora.id && !radioAudio.paused) { radioAudio.pause(); return; }
+    const solicitud = ++solicitudRadio;
+    limpiarRadio();
     emisoraActual = emisora;
     radioEstado.textContent = 'Conectando con ' + emisora.nombre + '…';
-    radioAudio.src = emisora.url;
-    radioAudio.load();
-    try {
-      await radioAudio.play();
-    } catch (error) {
-      radioEstado.textContent = 'No se pudo iniciar ' + emisora.nombre + '. Comprueba la conexión o usa los controles del reproductor.';
-    }
     if ('mediaSession' in navigator && 'MediaMetadata' in window) {
       navigator.mediaSession.metadata = new MediaMetadata({ title: emisora.nombre, artist: 'Radio en directo', album: 'Mi Giulia' });
     }
+    actualizarControlesRadio();
+    try {
+      if (emisora.formato === 'hls' && !radioAudio.canPlayType('application/vnd.apple.mpegurl')) {
+        const Hls = await cargarHls();
+        if (solicitud !== solicitudRadio) return;
+        if (!Hls.isSupported()) throw new Error('Este navegador no permite reproducir HLS');
+        const reproductor = new Hls();
+        reproductorHls = reproductor;
+        reproductor.on(Hls.Events.MEDIA_ATTACHED, () => {
+          if (solicitud === solicitudRadio) reproductor.loadSource(emisora.url);
+        });
+        reproductor.on(Hls.Events.MANIFEST_PARSED, async () => {
+          if (solicitud !== solicitudRadio) return;
+          try { await radioAudio.play(); }
+          catch (error) { falloRadio(emisora, 'El navegador bloqueó la reproducción de ' + emisora.nombre + '. Pulsa el icono para volver a intentarlo.'); }
+        });
+        reproductor.on(Hls.Events.ERROR, (evento, dato) => {
+          if (solicitud === solicitudRadio && dato.fatal) {
+            falloRadio(emisora, 'No se pudo cargar la emisión de ' + emisora.nombre + '. Prueba su web oficial.');
+            reproductor.destroy();
+            if (reproductorHls === reproductor) reproductorHls = null;
+          }
+        });
+        reproductor.attachMedia(radioAudio);
+        return;
+      }
+      radioAudio.src = emisora.url;
+      radioAudio.load();
+      await radioAudio.play();
+    } catch (error) {
+      if (solicitud === solicitudRadio) falloRadio(emisora, 'No se pudo iniciar ' + emisora.nombre + '. Comprueba la conexión o prueba su web oficial.');
+    }
+  }
+  $('radioList').addEventListener('click', async e => {
+    const boton = e.target.closest('button[data-radio]');
+    if (!boton) return;
+    const emisora = emisorasPorId.get(boton.dataset.radio);
+    if (!emisora) return;
+    await iniciarRadio(emisora);
   });
   radioAudio.addEventListener('playing', () => {
     radioEstado.textContent = emisoraActual ? 'En directo: ' + emisoraActual.nombre : 'Reproduciendo radio.';
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
+    actualizarControlesRadio();
   });
   radioAudio.addEventListener('pause', () => {
     if (emisoraActual) radioEstado.textContent = 'En pausa: ' + emisoraActual.nombre;
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
+    actualizarControlesRadio();
   });
   radioAudio.addEventListener('error', () => {
-    radioEstado.textContent = 'No se pudo conectar con esta emisora. Prueba su web oficial o inténtalo más tarde.';
+    if (emisoraActual) falloRadio(emisoraActual, 'No se pudo conectar con ' + emisoraActual.nombre + '. Prueba su web oficial o inténtalo más tarde.');
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'none';
   });
 

@@ -17,4 +17,4 @@ App para el móvil que calcula los litros que echas y muestra los precios de las
 
 ## Multimedia
 
-La pestaña **Multimedia** incluye reproductor para LOS40, Cadena SER, Cadena 100 y Rock FM, enlaces a las emisiones oficiales de À Punt Ràdio, Radio Valencia, Europa FM, Onda Cero Valencia, Onda Melodía, COPE Valencia, 99.9 Plaza Radio y Ràdio Klara, además del acceso a YouTube Music. La reproducción de radio con la pantalla apagada depende del navegador y del dispositivo. YouTube Music se abre en su servicio oficial y mantiene las limitaciones de la cuenta gratuita, incluidos anuncios y las restricciones de reproducción en segundo plano.
+La pestaña **Multimedia** reúne en una sola lista cadenas nacionales y emisoras valencianas; el icono de cada emisora inicia o pausa su stream y el enlace secundario abre su web oficial. La reproducción con la pantalla apagada depende del navegador y del dispositivo. YouTube Music abre la biblioteca oficial de listas de la cuenta; no se incrustan listas privadas ni se eluden anuncios o restricciones del plan gratuito.
