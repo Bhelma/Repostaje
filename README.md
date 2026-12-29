@@ -17,4 +17,4 @@ App para el móvil que calcula los litros que echas y muestra los precios de las
 
 ## Multimedia
 
-La pestaña **Multimedia** reúne en una sola lista cadenas nacionales y emisoras valencianas; el icono de cada emisora inicia o pausa su stream y el enlace secundario abre su web oficial. La reproducción con la pantalla apagada depende del navegador y del dispositivo. YouTube Music abre la biblioteca oficial de listas de la cuenta; no se incrustan listas privadas ni se eluden anuncios o restricciones del plan gratuito.
+La pestaña **Multimedia** reúne en una lista las cadenas nacionales y emisoras valencianas; permite reproducir/pausar, marcar hasta tres favoritas (se fijan arriba) y ordenar las emisoras con las flechas. Cada fila muestra el logo de la emisora y un enlace a su web oficial. La reproducción con la pantalla apagada depende del navegador y del dispositivo. La PWA solo puede detener una emisión al detectar una desconexión Bluetooth si la app Android anfitriona le comunica ese evento.

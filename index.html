@@ -523,16 +523,21 @@
   .tabs button svg { width: 26px; height: 26px; }
   .tabs button.on { color: var(--red); background: var(--red-soft); }
   .radio-list { list-style: none; margin: 10px 0 0; padding: 0; }
-  .radio-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 2px; }
+  .radio-list li { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 10px 2px; }
   .radio-list li + li { border-top: 1px solid var(--line); }
   .radio-list strong { display: block; font-size: 1.08rem; }
   .radio-list small { display: block; color: var(--muted); font-size: .9rem; }
   .radio-list small a { color: var(--red); text-decoration: none; }
+  .radio-logo { width: 42px; height: 42px; object-fit: contain; border-radius: 10px; background: var(--bg); }
+  .radio-controls { display: flex; align-items: center; gap: 4px; }
+  .radio-list .radio-icon { flex: none; display: grid; place-items: center; width: 36px; height: 36px; color: var(--muted); background: none; border: 0; border-radius: 50%; cursor: pointer; }
+  .radio-list .radio-icon svg { width: 19px; height: 19px; fill: currentColor; }
+  .radio-list .radio-fav.on { color: var(--red); }
+  .radio-list .radio-icon:disabled { opacity: .3; cursor: default; }
   .radio-list .radio-control { flex: none; display: grid; place-items: center; width: 42px; height: 42px; color: var(--red); background: none; border: 1px solid var(--red); border-radius: 50%; cursor: pointer; }
   .radio-list .radio-control svg { width: 19px; height: 19px; fill: currentColor; }
   .radio-list .radio-control[aria-pressed="true"] { color: #fff; background: var(--red); }
   .media-audio { width: 100%; margin-top: 12px; }
-  .media-link { display: block; text-align: center; text-decoration: none; }
   .car-warn { color: var(--warn); font-weight: 600; margin: 8px 0 0; font-size: .95rem; }
   .car-orden.ok { color: var(--ink); }
   .car-orden.err { color: var(--warn); font-weight: 600; }
@@ -782,17 +787,11 @@
   <div id="vMedia" hidden>
     <section class="near">
       <div class="near-head"><h2>Cadenas de radio y emisoras de Valencia</h2></div>
-      <p class="near-meta">Toca el icono para reproducir o pausar. La reproducción con la pantalla apagada depende de tu navegador y dispositivo.</p>
+      <p class="near-meta">Marca hasta tres favoritas para fijarlas arriba. Usa las flechas para ordenar la lista y ▶ para reproducir. La radio se pausa al desconectarse del Bluetooth del coche elegido en Ajustes.</p>
       <ul class="radio-list" id="radioList">
       </ul>
       <audio class="media-audio" id="radioAudio" controls playsinline preload="none" aria-label="Reproductor de radio"></audio>
       <p class="near-meta" id="radioEstado" role="status" aria-live="polite">Elige una emisora para empezar.</p>
-    </section>
-    <section class="near">
-      <div class="near-head"><h2>YouTube Music</h2></div>
-      <p class="near-meta">Abre la biblioteca de tu cuenta en el servicio oficial; desde allí puedes reproducir tus listas. La cuenta gratuita puede incluir anuncios y limitar la reproducción en segundo plano.</p>
-      <a class="near-btn media-link" href="https://music.youtube.com/library/playlists">Mis listas en YouTube Music</a>
-      <p class="near-meta">La app no puede incrustar las listas privadas ni reproducirlas por su cuenta. Si tienes instalada YouTube Music, el dispositivo puede abrir allí el enlace; si no, se abrirá la web oficial.</p>
     </section>
   </div>
 
@@ -2974,41 +2973,77 @@
 
   // ---- Multimedia: radios en directo ----
   const emisoras = [
-    { id: 'los40', nombre: 'LOS40', detalle: 'Éxitos actuales', formato: 'mp3', url: 'https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40.mp3', web: 'https://los40.com/' },
-    { id: 'ser', nombre: 'SER Valencia', detalle: 'Información local', formato: 'mp3', url: 'https://playerservices.streamtheworld.com/api/livestream-redirect/SER_VALENCIA.mp3', web: 'https://cadenaser.com/radio-valencia/' },
-    { id: 'cadena100', nombre: 'Cadena 100', detalle: 'Música', formato: 'hls', url: 'https://cadena100-cope.flumotion.com/playlist.m3u8', web: 'https://www.cadena100.es/' },
-    { id: 'rockfm', nombre: 'Rock FM', detalle: 'Rock', formato: 'hls', url: 'https://rockfm-cope.flumotion.com/playlist.m3u8', web: 'https://www.rockfm.fm/' },
-    { id: 'apunt', nombre: 'À Punt Ràdio', detalle: 'Radio pública valenciana', formato: 'hls', url: 'https://fastly.live.brightcove.com/1854461588069069227/eu-central-1/6057955885001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiZWFxNWh4LmVncmVzcy53YzQ3bTEiLCJhY2NvdW50X2lkIjoiNjA1Nzk1NTg4NTAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2MDU3OTU1ODg1MDAxIl0sImp0aSI6IjE4NTQ0NjE1ODgwNjkwNjkyMjcifQ.RKqA-z0MRntFVph2G3tE9YzBp7vfdMXcynOKpyqvZTg/playlist-hls-dvr.m3u8', web: 'https://www.apuntmedia.es/directe/directe-radio_136_1392525.html' },
-    { id: 'europafm', nombre: 'Europa FM', detalle: 'Música', formato: 'aac', url: 'https://radio-atres-live.ondacero.es/api/livestream-redirect/EFMAAC.aac', web: 'https://www.europafm.com/directo/' },
-    { id: 'ondacero', nombre: 'Onda Cero Valencia', detalle: 'Emisión local', formato: 'hls', url: 'https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_VALENCIAAAC.m3u8', web: 'https://www.ondacero.es/emisoras/comunidad-valenciana/valencia/directo/' },
-    { id: 'melodia', nombre: 'Melodía FM', detalle: 'Música y clásicos', formato: 'aac', url: 'https://radio-atres-live.ondacero.es/api/livestream-redirect/MELODIA_FMAAC.aac', web: 'https://www.melodia-fm.com/directo/' },
-    { id: 'cope', nombre: 'COPE Valencia', detalle: 'Emisión local', formato: 'mp3', url: 'https://wecast-bl01.flumotion.com/copesedes/valencia.mp3', web: 'https://www.cope.es/directos/valencia' },
-    { id: 'plaza', nombre: '99.9 Plaza Radio Valencia', detalle: 'Radio local', formato: 'mp3', url: 'https://stream1.solstreaming.com:8112/stream', web: 'https://999plazaradio.valenciaplaza.com/' },
-    { id: 'klara', nombre: 'Ràdio Klara', detalle: 'Radio libre de Valencia', formato: 'mp3', url: 'https://cervera.eldialdigital.com:21111/stream', web: 'https://www.radioklara.org/' },
-    { id: 'marcavalencia', nombre: 'Radio Marca Valencia', detalle: 'Deportes', formato: 'mp3', url: 'https://playerservices.streamtheworld.com/api/livestream-redirect/RADIOMARCA_VALENCIA.mp3', web: 'https://www.marca.com/radio.html' },
-    { id: 'rnevalencia', nombre: 'Radio Nacional · C. Valenciana', detalle: 'Radio pública', formato: 'mp3', url: 'https://dispatcher.rndfnk.com/crtve/rne1/val/mp3/high', web: 'https://www.rtve.es/play/audios/programa/rne_val-live/3893537/' },
-    { id: 'radio5valencia', nombre: 'Radio 5 · C. Valenciana', detalle: 'Noticias', formato: 'mp3', url: 'https://dispatcher.rndfnk.com/crtve/rne5/vlc/mp3/high', web: 'https://www.rtve.es/play/audios/programa/rne5_val-live/3894731/' }
+    { id: 'los40', nombre: 'LOS40', detalle: 'Éxitos actuales', formato: 'mp3', url: 'https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40.mp3', web: 'https://los40.com/', logo: 'https://los40.com/favicon.ico' },
+    { id: 'ser', nombre: 'SER Valencia', detalle: 'Información local', formato: 'mp3', url: 'https://playerservices.streamtheworld.com/api/livestream-redirect/SER_VALENCIA.mp3', web: 'https://cadenaser.com/radio-valencia/', logo: 'https://cadenaser.com/favicon.ico' },
+    { id: 'cadena100', nombre: 'Cadena 100', detalle: 'Música', formato: 'mp3', url: 'https://cadena100-streamers-mp3.flumotion.com/cope/cadena100.mp3', web: 'https://www.cadena100.es/', logo: 'https://www.cadena100.es/estaticos/apple-touch-icon-192x192.png' },
+    { id: 'rockfm', nombre: 'Rock FM', detalle: 'Rock', formato: 'mp3', url: 'https://rockfm-cope-rrcast.flumotion.com/cope/rockfm-low.mp3', web: 'https://www.rockfm.fm/', logo: 'https://www.rockfm.fm/estaticos/apple-touch-icon-192x192.png' },
+    { id: 'apunt', nombre: 'À Punt Ràdio', detalle: 'Radio pública valenciana', formato: 'hls', url: 'https://fastly.live.brightcove.com/1854461588069069227/eu-central-1/6057955885001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiZWFxNWh4LmVncmVzcy53YzQ3bTEiLCJhY2NvdW50X2lkIjoiNjA1Nzk1NTg4NTAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2MDU3OTU1ODg1MDAxIl0sImp0aSI6IjE4NTQ0NjE1ODgwNjkwNjkyMjcifQ.RKqA-z0MRntFVph2G3tE9YzBp7vfdMXcynOKpyqvZTg/playlist-hls-dvr.m3u8', web: 'https://www.apuntmedia.es/directe/directe-radio_136_1392525.html', logo: 'https://www.apuntmedia.es/favicon.ico' },
+    { id: 'europafm', nombre: 'Europa FM', detalle: 'Música', formato: 'aac', url: 'https://radio-atres-live.ondacero.es/api/livestream-redirect/EFMAAC.aac', web: 'https://www.europafm.com/directo/', logo: 'https://statics.atresmedia.com/europafm/assets/web/icons/favicon/apple-touch-icon.png' },
+    { id: 'ondacero', nombre: 'Onda Cero Valencia', detalle: 'Emisión local', formato: 'hls', url: 'https://atres-live.ondacero.es/live/delegaciones/oc/valencia/master.m3u8', web: 'https://www.ondacero.es/emisoras/comunidad-valenciana/valencia/directo/', logo: 'https://www.ondacero.es/favicon.ico' },
+    { id: 'melodia', nombre: 'Melodía FM', detalle: 'Música y clásicos', formato: 'aac', url: 'https://radio-atres-live.ondacero.es/api/livestream-redirect/MELODIA_FMAAC.aac', web: 'https://www.melodia-fm.com/directo/', logo: 'https://www.melodia-fm.com/favicon.ico' },
+    { id: 'cope', nombre: 'COPE Valencia', detalle: 'Emisión local', formato: 'mp3', url: 'https://wecast-bl01.flumotion.com/copesedes/valencia.mp3', web: 'https://www.cope.es/directos/valencia', logo: 'https://www.cope.es/favicon.ico' },
+    { id: 'plaza', nombre: '99.9 Plaza Radio Valencia', detalle: 'Radio local', formato: 'mp3', url: 'https://stream1.solstreaming.com:8112/stream', web: 'https://999plazaradio.valenciaplaza.com/', logo: 'https://la999.es/wp-content/uploads/2020/06/cropped-circulo999-negro-blanco-180x180.png' },
+    { id: 'klara', nombre: 'Ràdio Klara', detalle: 'Radio libre de Valencia', formato: 'mp3', url: 'https://cervera.eldialdigital.com:21111/stream', web: 'https://www.radioklara.org/', logo: 'https://www.radioklara.org/favicon.ico' },
+    { id: 'marcavalencia', nombre: 'Radio Marca Valencia', detalle: 'Deportes', formato: 'mp3', url: 'https://playerservices.streamtheworld.com/api/livestream-redirect/RADIOMARCA_VALENCIA.mp3', web: 'https://www.marca.com/radio.html', logo: 'https://www.marca.com/favicon.ico' },
+    { id: 'rnevalencia', nombre: 'Radio Nacional · C. Valenciana', detalle: 'Radio pública', formato: 'mp3', url: 'https://dispatcher.rndfnk.com/crtve/rne1/val/mp3/high', web: 'https://www.rtve.es/play/audios/programa/rne_val-live/3893537/', logo: 'https://www.rtve.es/favicon.ico' },
+    { id: 'radio5valencia', nombre: 'Radio 5 · C. Valenciana', detalle: 'Noticias', formato: 'mp3', url: 'https://dispatcher.rndfnk.com/crtve/rne5/vlc/mp3/high', web: 'https://www.rtve.es/play/audios/programa/rne5_val-live/3894731/', logo: 'https://www.rtve.es/favicon.ico' }
   ];
   const emisorasPorId = new Map(emisoras.map(emisora => [emisora.id, emisora]));
   const radioList = $('radioList');
+  const radioAudio = $('radioAudio'), radioEstado = $('radioEstado');
   const ICONO_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>';
   const ICONO_PAUSA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>';
-  emisoras.forEach(emisora => {
-    const fila = document.createElement('li'), info = document.createElement('div');
-    const nombre = document.createElement('strong'), detalle = document.createElement('small');
-    const web = document.createElement('a'), boton = document.createElement('button');
-    nombre.textContent = emisora.nombre;
-    web.href = emisora.web; web.target = '_blank'; web.rel = 'noopener noreferrer'; web.textContent = 'Web oficial';
-    detalle.append(emisora.detalle + ' · ', web);
-    info.append(nombre, detalle);
-    boton.type = 'button'; boton.className = 'radio-control'; boton.dataset.radio = emisora.id;
-    boton.setAttribute('aria-label', 'Reproducir ' + emisora.nombre); boton.setAttribute('aria-pressed', 'false'); boton.innerHTML = ICONO_PLAY;
-    fila.append(info, boton); radioList.appendChild(fila);
-  });
-  const radioAudio = $('radioAudio'), radioEstado = $('radioEstado');
+  const ICONO_FAV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93z"/></svg>';
+  const ICONO_ARRIBA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 5 7 7-1.4 1.4-4.6-4.6V20h-2V8.8l-4.6 4.6L5 12z"/></svg>';
+  const ICONO_ABAJO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 1.4-1.4 4.6 4.6V4h2v11.2l4.6-4.6L19 12z"/></svg>';
+  const idsEmisoras = emisoras.map(emisora => emisora.id);
+  const leerIdsRadio = clave => {
+    try { const valor = JSON.parse(store.get(clave)); return Array.isArray(valor) ? valor.filter(id => idsEmisoras.includes(id)) : []; }
+    catch (e) { return []; }
+  };
+  let radioFavoritas = [...new Set(leerIdsRadio('radioFavoritas'))].slice(0, 3);
+  let radioOrden = [...new Set(leerIdsRadio('radioOrden'))];
   let emisoraActual = null, reproductorHls = null, solicitudRadio = 0, cargaHls = null;
+  idsEmisoras.forEach(id => { if (!radioOrden.includes(id)) radioOrden.push(id); });
+  function ordenarRadios() {
+    const posiciones = new Map(radioOrden.map((id, indice) => [id, indice]));
+    return emisoras.slice().sort((a, b) => {
+      const favA = radioFavoritas.includes(a.id), favB = radioFavoritas.includes(b.id);
+      return Number(favB) - Number(favA) || posiciones.get(a.id) - posiciones.get(b.id);
+    });
+  }
+  function pintarRadios() {
+    radioList.replaceChildren();
+    ordenarRadios().forEach((emisora, indice) => {
+      const fila = document.createElement('li'), logo = document.createElement('img'), info = document.createElement('div');
+      const nombre = document.createElement('strong'), detalle = document.createElement('small');
+      const web = document.createElement('a'), controles = document.createElement('div');
+      const fav = document.createElement('button'), arriba = document.createElement('button'), abajo = document.createElement('button'), play = document.createElement('button');
+      logo.className = 'radio-logo'; logo.src = emisora.logo; logo.alt = ''; logo.loading = 'lazy'; logo.referrerPolicy = 'no-referrer';
+      logo.onerror = () => {
+        if (logo.dataset.fallback) { logo.hidden = true; return; }
+        logo.dataset.fallback = '1';
+        logo.src = 'https://www.google.com/s2/favicons?domain_url=' + encodeURIComponent(new URL(emisora.web).origin) + '&sz=128';
+      };
+      nombre.textContent = emisora.nombre;
+      web.href = emisora.web; web.target = '_blank'; web.rel = 'noopener noreferrer'; web.textContent = 'Web oficial';
+      detalle.append(emisora.detalle + ' · ', web); info.append(nombre, detalle);
+      controles.className = 'radio-controls';
+      fav.type = 'button'; fav.className = 'radio-icon radio-fav' + (radioFavoritas.includes(emisora.id) ? ' on' : '');
+      fav.setAttribute('aria-label', radioFavoritas.includes(emisora.id) ? 'Quitar ' + emisora.nombre + ' de favoritas' : 'Añadir ' + emisora.nombre + ' a favoritas');
+      fav.setAttribute('aria-pressed', String(radioFavoritas.includes(emisora.id))); fav.innerHTML = ICONO_FAV; fav.dataset.radioFav = emisora.id;
+      arriba.type = 'button'; arriba.className = 'radio-icon'; arriba.setAttribute('aria-label', 'Mover ' + emisora.nombre + ' arriba'); arriba.innerHTML = ICONO_ARRIBA; arriba.dataset.radioMove = '-1'; arriba.dataset.radio = emisora.id; arriba.disabled = indice === 0;
+      abajo.type = 'button'; abajo.className = 'radio-icon'; abajo.setAttribute('aria-label', 'Mover ' + emisora.nombre + ' abajo'); abajo.innerHTML = ICONO_ABAJO; abajo.dataset.radioMove = '1'; abajo.dataset.radio = emisora.id; abajo.disabled = indice === emisoras.length - 1;
+      play.type = 'button'; play.className = 'radio-control'; play.dataset.radio = emisora.id; play.setAttribute('aria-pressed', 'false');
+      play.innerHTML = ICONO_PLAY; controles.append(fav, arriba, abajo, play);
+      fila.append(logo, info, controles); radioList.appendChild(fila);
+    });
+    actualizarControlesRadio();
+  }
+  pintarRadios();
   function actualizarControlesRadio() {
     radioList.querySelectorAll('button[data-radio]').forEach(boton => {
+      if (boton.dataset.radioMove) return;
       const activa = emisoraActual && boton.dataset.radio === emisoraActual.id && !radioAudio.paused;
       boton.innerHTML = activa ? ICONO_PAUSA : ICONO_PLAY;
       boton.setAttribute('aria-pressed', activa ? 'true' : 'false');
@@ -3085,26 +3120,47 @@
       if (solicitud === solicitudRadio) falloRadio(emisora, 'No se pudo iniciar ' + emisora.nombre + '. Comprueba la conexión o prueba su web oficial.');
     }
   }
-  $('radioList').addEventListener('click', async e => {
+  radioList.addEventListener('click', async e => {
+    const favorito = e.target.closest('button[data-radio-fav]');
+    if (favorito) {
+      const id = favorito.dataset.radioFav;
+      if (radioFavoritas.includes(id)) radioFavoritas = radioFavoritas.filter(f => f !== id);
+      else if (radioFavoritas.length < 3) radioFavoritas.push(id);
+      else { radioEstado.textContent = 'Puedes marcar como máximo tres emisoras favoritas.'; return; }
+      store.set('radioFavoritas', JSON.stringify(radioFavoritas));
+      pintarRadios();
+      return;
+    }
+    const mover = e.target.closest('button[data-radio-move]');
+    if (mover) {
+      const desde = radioOrden.indexOf(mover.dataset.radio);
+      const hasta = desde + Number(mover.dataset.radioMove);
+      if (desde < 0 || hasta < 0 || hasta >= radioOrden.length) return;
+      [radioOrden[desde], radioOrden[hasta]] = [radioOrden[hasta], radioOrden[desde]];
+      store.set('radioOrden', JSON.stringify(radioOrden));
+      pintarRadios();
+      return;
+    }
     const boton = e.target.closest('button[data-radio]');
-    if (!boton) return;
-    const emisora = emisorasPorId.get(boton.dataset.radio);
-    if (!emisora) return;
-    await iniciarRadio(emisora);
+    const emisora = boton && emisorasPorId.get(boton.dataset.radio);
+    if (emisora) await iniciarRadio(emisora);
   });
   radioAudio.addEventListener('playing', () => {
     radioEstado.textContent = emisoraActual ? 'En directo: ' + emisoraActual.nombre : 'Reproduciendo radio.';
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
+    guardarEstadoRadioAndroid(true);
     actualizarControlesRadio();
   });
   radioAudio.addEventListener('pause', () => {
     if (emisoraActual) radioEstado.textContent = 'En pausa: ' + emisoraActual.nombre;
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
+    guardarEstadoRadioAndroid(false);
     actualizarControlesRadio();
   });
   radioAudio.addEventListener('error', () => {
     if (emisoraActual) falloRadio(emisoraActual, 'No se pudo conectar con ' + emisoraActual.nombre + '. Prueba su web oficial o inténtalo más tarde.');
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'none';
+    guardarEstadoRadioAndroid(false);
   });
 
   // ---- Pestañas: Repostaje / Mi Giulia ----
@@ -3143,8 +3199,24 @@
     llamar: (metodo, opciones) => CAP.nativePromise('MiGiulia', metodo, opciones || {}),
     escuchar: (evento, f) => CAP.addListener('MiGiulia', evento, f)
   } : null;
+  function guardarEstadoRadioAndroid(activa) {
+    if (MG) MG.llamar('actualizarEstadoRadio', { activa }).catch(e => console.warn('No se pudo sincronizar el estado de la radio con Android.', e));
+  }
   if (MG) {
     const ign = () => {};
+    MG.escuchar('accion', d => {
+      if (!d || d.accion !== 'radio_parar') return;
+      radioAudio.pause();
+      radioEstado.textContent = 'Radio detenida al desconectarse del Bluetooth del coche.';
+      guardarEstadoRadioAndroid(false);
+    });
+    MG.llamar('consumirParadaRadio').then(r => {
+      if (r && r.parar) {
+        radioAudio.pause();
+        radioEstado.textContent = 'Radio detenida al desconectarse del Bluetooth del coche.';
+      }
+      return MG.llamar('actualizarEstadoRadio', { activa: false });
+    }).catch(e => console.warn('No se pudo recuperar el estado de reproducción de la radio.', e));
     const pasarConfig = () => { const c = cfg(); MG.llamar('guardarConfig', { repo: c ? c.repo : '', token: c ? c.token : '' }).catch(ign); };
     pasarConfig();
     // Permiso para la notificación fija de vigilancia y los avisos del coche (Android solo lo pregunta si hace falta)
